@@ -1,1 +1,1574 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>आदित्य सोलर सॉल्यूशन — 3-पेज A4 कोटेशन, PDF एवं WhatsApp जनरेटर</title>
+  <!-- Google Font: Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f2942',
+            solar: '#d97706',
+            emeraldBrand: '#059669',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
+    body {
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0f2942;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0f2942;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(15, 41, 66, 0.35);
+      cursor: pointer;
+    }
+
+    /* Toggle Switch */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #059669;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #059669;
+    }
+
+    /* Screen A4 Page Preview Styling */
+    .pages-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .a4-page {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 294mm;
+      background: #ffffff;
+      padding: 4mm;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px -6px rgba(15, 41, 66, 0.18), 0 4px 12px -2px rgba(15, 41, 66, 0.08);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .page-frame {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .page-frame-navy {
+      border: 2.5px solid #0f2942;
+    }
+
+    .page-frame-emerald {
+      border: 2.5px solid #059669;
+    }
+
+    /* Page 1 Poster Stage */
+    .poster-stage {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3mm;
+      background: #f8fafc;
+    }
+
+    .poster-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* Single-Line Compact Footer Bar */
+    .page-footer-bar {
+      flex: 0 0 auto;
+      background: #0f2942;
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+      border-top: 3px solid #f59e0b;
+    }
+
+    /* Hidden page helper */
+    .page-hidden {
+      display: none !important;
+    }
+
+    /* ============================================================ */
+    /* STRICT A4 PRINT / PDF STYLESHEET (ZERO CLIPPING / ZERO BLANK) */
+    /* ============================================================ */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body,
+      .app-shell,
+      .preview-area,
+      .pages-container {
+        display: block !important;
+        width: 210mm !important;
+        max-width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .dealer-panel,
+      .no-print {
+        display: none !important;
+      }
+
+      .a4-page {
+        width: 210mm !important;
+        height: 294mm !important;
+        max-height: 294mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        display: flex !important;
+        flex-direction: column !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* NEVER use break-after: page; ONLY break-before on subsequent visible pages */
+      .a4-page:not(.page-hidden) ~ .a4-page:not(.page-hidden) {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      .page-hidden {
+        display: none !important;
+      }
+
+      .page-frame {
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+
+      .poster-stage {
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 3mm !important;
+        box-sizing: border-box !important;
+      }
+
+      .poster-stage img {
+        max-width: 100% !important;
+        max-height: 100% !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain !important;
+        display: block !important;
+      }
+
+      .page-footer-bar {
+        flex: 0 0 auto !important;
+        padding: 9px 14px !important;
+        white-space: nowrap !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="app-shell max-w-[1480px] mx-auto px-3 sm:px-5 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- =============================================================== -->
+    <!-- ZONE 1: CONFIDENTIAL DEALER PANEL (.no-print — NEVER IN PDF)    -->
+    <!-- =============================================================== -->
+    <aside class="dealer-panel no-print lg:col-span-4 xl:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden lg:sticky lg:top-4">
+      <!-- Top Dealer Header -->
+      <div class="bg-navy text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🔒</span>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold tracking-wide leading-tight">गोपनीय डीलर पैनल</p>
+            <p class="text-[10.5px] text-amber-300 font-semibold">यह पैनल ग्राहक के PDF या WhatsApp में नहीं दिखेगा</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 space-y-4 max-h-[85vh] overflow-y-auto">
+
+        <!-- Print Tip Badge -->
+        <div class="rounded-xl bg-sky-50 border border-sky-200 px-3 py-2 flex items-start gap-2 text-[11px] font-bold text-sky-900">
+          <span class="text-sm shrink-0">🖨️</span>
+          <span>प्रिंट सेटिंग में <strong>Background Graphics</strong> ऑन रखें और <strong>Margins: None</strong> चुनें।</span>
+        </div>
+
+        <!-- 1. System Type Tabs -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-extrabold text-slate-700">1. सोलर सिस्टम चुनें</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnOnGrid" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-amber-500 bg-amber-50 text-navy transition shadow-sm">
+              ☀️ ऑन-ग्रिड (On-Grid)
+            </button>
+            <button type="button" id="btnHybrid" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-emerald-500 transition">
+              🔋 हाइब्रिड (Hybrid)
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Capacity Selector -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-extrabold text-slate-700">2. प्लांट क्षमता (kW)</label>
+          <div id="kwChipsContainer" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <!-- 3. Secret Per-Watt Rate & Extra Discount -->
+        <div class="rounded-xl border-2 border-dashed border-amber-400 bg-amber-50/70 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-amber-950">🔐 गोपनीय प्रति-वाट दर (सिर्फ आपके लिए)</span>
+            <button type="button" id="resetRateBtn" class="text-[11px] font-bold text-amber-800 hover:text-navy underline">रीसेट</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <!-- Per-Watt Rate -->
+            <div class="space-y-1">
+              <label for="ratePerWattInput" class="block text-[11px] font-bold text-slate-700">दर (₹ / वाट)</label>
+              <div class="flex items-center gap-1">
+                <button type="button" id="rateMinusBtn" class="w-8 h-9 rounded-lg bg-white border border-amber-300 text-navy font-extrabold hover:bg-amber-100 transition">-1</button>
+                <input
+                  type="number"
+                  id="ratePerWattInput"
+                  value="75"
+                  min="30"
+                  max="200"
+                  step="0.5"
+                  class="w-full h-9 text-center rounded-lg border border-amber-300 bg-white text-sm font-extrabold text-navy focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+                <button type="button" id="ratePlusBtn" class="w-8 h-9 rounded-lg bg-white border border-amber-300 text-navy font-extrabold hover:bg-amber-100 transition">+1</button>
+              </div>
+            </div>
+
+            <!-- Extra Discount -->
+            <div class="space-y-1">
+              <label for="discountInput" class="block text-[11px] font-bold text-slate-700">अतिरिक्त छूट (₹)</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">₹</span>
+                <input
+                  type="number"
+                  id="discountInput"
+                  value="0"
+                  min="0"
+                  step="500"
+                  class="w-full h-9 rounded-lg border border-amber-300 bg-white pl-6 pr-2 text-sm font-bold text-navy focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-navy text-white rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-medium">ग्राहक पैकेज कीमत:</span>
+            <span id="dealerTotalPrice" class="font-extrabold text-amber-400 text-sm">₹2,25,000</span>
+          </div>
+        </div>
+
+        <!-- 4. Customer Name & WhatsApp Number (Optional) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="space-y-1">
+            <label for="customerNameInput" class="block text-[11px] font-bold text-slate-700">ग्राहक का नाम (वैकल्पिक)</label>
+            <input
+              type="text"
+              id="customerNameInput"
+              placeholder="श्री राजेश कुमार"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+          </div>
+          <div class="space-y-1">
+            <label for="customerPhoneInput" class="block text-[11px] font-bold text-slate-700">ग्राहक WhatsApp (10 अंक)</label>
+            <input
+              type="tel"
+              id="customerPhoneInput"
+              maxlength="10"
+              placeholder="9876543210"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+        </div>
+
+        <!-- 5. Page 1 Poster Image Controls -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="showPosterToggle" class="text-xs font-extrabold text-navy cursor-pointer select-none flex items-center gap-2">
+              <input type="checkbox" id="showPosterToggle" checked class="w-4 h-4 accent-navy rounded cursor-pointer" />
+              पेज 1: पोस्टर (solar.png) शामिल करें
+            </label>
+          </div>
+          <div class="space-y-1">
+            <label for="posterFileInput" class="block text-[11px] font-bold text-slate-600">नई पोस्टर इमेज चुनें (वैकल्पिक)</label>
+            <input
+              type="file"
+              id="posterFileInput"
+              accept="image/*"
+              class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-navy file:text-white hover:file:bg-slate-800 cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- 6. Page 3 EMI Controls -->
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <label for="emiToggle" class="text-xs font-extrabold text-navy cursor-pointer select-none">
+              पेज 3: EMI सुविधा शामिल करें
+            </label>
+            <div class="relative inline-block w-11 align-middle select-none shrink-0">
+              <input type="checkbox" id="emiToggle" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-300 appearance-none cursor-pointer transition-all duration-200 right-5" />
+              <label for="emiToggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-200"></label>
+            </div>
+          </div>
+
+          <div id="emiControlsPanel" class="pt-2.5 border-t border-emerald-200/80 space-y-3">
+            <!-- Down Payment % & ₹ -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-700">डाउन पेमेंट (<span id="dpPctLabel">20%</span>*)</span>
+                <span id="dpAmtLabel" class="font-extrabold text-navy">₹45,000</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-dp="0" class="dp-preset-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:border-navy transition">0% (फुल लोन)</button>
+                <button type="button" data-dp="20" class="dp-preset-btn py-1.5 rounded-lg text-[11px] font-bold border border-navy bg-navy text-white transition">20%* (न्यूनतम)</button>
+              </div>
+              <input type="range" id="dpSlider" min="0" max="80" step="1" value="20" class="w-full" />
+              <div class="grid grid-cols-2 gap-2">
+                <div class="relative">
+                  <input type="number" id="dpInput" value="20" min="0" max="80" step="1" class="w-full h-8 rounded-lg border border-slate-300 bg-white pl-2.5 pr-6 text-xs font-extrabold text-navy" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-500">%</span>
+                </div>
+                <div class="relative">
+                  <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-500">₹</span>
+                  <input type="number" id="dpRupeeInput" value="45000" min="0" step="1000" class="w-full h-8 rounded-lg border border-slate-300 bg-white pl-5 pr-2 text-xs font-extrabold text-navy" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Loan & Interest Slab -->
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-600 font-semibold">लोन राशि:</span>
+                <span id="dealerLoanLabel" class="font-extrabold text-navy">₹1,80,000</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-600 font-semibold">ब्याज दर (10 वर्ष):</span>
+                <span id="dealerRateLabel" class="font-extrabold text-emeraldBrand">5.75% (फिक्स)</span>
+              </div>
+
+              <!-- High Slab Slider (Loan > 2,00,000) -->
+              <div id="highSlabBox" class="hidden pt-2 border-t border-slate-100 space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-bold text-amber-800">
+                  <span>ब्याज दर बदलें (6.75% – 9.0%):</span>
+                  <span id="highSlabVal">9.00%</span>
+                </div>
+                <input type="range" id="rateSlider" min="6.75" max="9" step="0.25" value="9" class="w-full" />
+                <button type="button" id="smartSlabBtn" class="w-full py-1.5 px-2.5 rounded-lg bg-emeraldBrand hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm transition">
+                  🔥 ₹2 लाख स्लैब (5.75%) सेट करें
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Auto PDF Filename -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label for="pdfFileNameInput" class="text-[11px] font-bold text-slate-700">PDF फ़ाइल नाम (ऑटो तारीख व समय)</label>
+            <button type="button" id="resetFileNameBtn" class="text-[11px] font-bold text-amber-800 hover:text-navy underline">रीसेट</button>
+          </div>
+          <input
+            type="text"
+            id="pdfFileNameInput"
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-[11px] font-mono font-bold text-navy focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+        </div>
+
+        <!-- 8. Action Buttons -->
+        <div class="space-y-2 pt-1">
+          <button type="button" id="print3PageBtn" class="w-full flex items-center justify-center gap-2 bg-navy hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-sm transition">
+            🖨️ 3-पेज PDF प्रिंट / सेव (पोस्टर + कैश + EMI)
+          </button>
+
+          <button type="button" id="print2PageBtn" class="w-full flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-navy font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-sm transition">
+            🖨️ 2-पेज PDF प्रिंट / सेव (पोस्टर + केवल कैश)
+          </button>
+
+          <div class="grid grid-cols-1 gap-2 pt-1">
+            <button type="button" id="waCashBtn" class="w-full flex items-center justify-center gap-2 bg-emeraldBrand hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-sm transition">
+              💬 WhatsApp (केवल कैश + सब्सिडी)
+            </button>
+            <button type="button" id="waEmiBtn" class="w-full flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-sm transition">
+              💬 WhatsApp (कैश + EMI सुविधा)
+            </button>
+            <button type="button" id="copyAllBtn" class="w-full flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy border-2 border-slate-300 font-extrabold text-xs py-2 px-3 rounded-xl transition">
+              📋 पूरा विवरण कॉपी करें
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- =============================================================== -->
+    <!-- ZONE 2: LIVE 3-PAGE A4 BROCHURE PREVIEW & PRINT AREA            -->
+    <!-- =============================================================== -->
+    <main class="preview-area lg:col-span-8 xl:col-span-8">
+      <div class="pages-container">
+
+        <!-- =========================================================== -->
+        <!-- PAGE 1: FULL POSTER PAGE (solar.png + SINGLE-LINE FOOTER)   -->
+        <!-- =========================================================== -->
+        <section id="page1" class="a4-page">
+          <div class="page-frame page-frame-navy">
+            <!-- Poster Stage -->
+            <div class="poster-stage">
+              <img id="posterImg" src="solar.png" alt="पीएम सूर्य घर मुफ्त बिजली योजना पोस्टर" />
+              <!-- Clean Built-in Fallback Poster Card (if neither solar.png nor solar.webp exists) -->
+              <div id="posterFallback" class="hidden w-full h-full flex flex-col justify-between rounded-lg bg-gradient-to-b from-amber-50 via-white to-emerald-50 border-2 border-amber-300 p-6 text-center">
+                <div class="space-y-2">
+                  <span class="inline-block bg-navy text-amber-300 text-xs font-extrabold px-4 py-1.5 rounded-full">
+                    ☀️ भारत सरकार एवं बिहार सरकार की संयुक्त योजना
+                  </span>
+                  <h2 class="text-3xl font-black text-navy leading-tight pt-2">
+                    पीएम सूर्य घर: मुफ्त बिजली योजना
+                  </h2>
+                  <p class="text-lg font-extrabold text-amber-600">
+                    अपने घर की छत पर लगवाएं सोलर प्लांट और पाएं मुफ्त बिजली!
+                  </p>
+                </div>
+
+                <div class="my-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white p-5 shadow-md">
+                  <p class="text-sm font-bold">अधिकतम कुल सरकारी सब्सिडी (केंद्र + बिहार सरकार)</p>
+                  <p class="text-5xl font-black mt-1">₹98,000*</p>
+                  <p class="text-xs font-bold mt-1 opacity-95">सीधे आपके बैंक खाते में • 25 साल तक मुफ्त बिजली का लाभ</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 text-sm font-extrabold">
+                  <div class="bg-white border-2 border-navy/15 rounded-xl p-3">
+                    <p class="text-slate-500 text-xs">1 kW प्लांट</p>
+                    <p class="text-xl text-navy mt-0.5">₹40,000</p>
+                    <p class="text-[11px] text-emeraldBrand">कुल सब्सिडी</p>
+                  </div>
+                  <div class="bg-white border-2 border-navy/15 rounded-xl p-3">
+                    <p class="text-slate-500 text-xs">2 kW प्लांट</p>
+                    <p class="text-xl text-navy mt-0.5">₹80,000</p>
+                    <p class="text-[11px] text-emeraldBrand">कुल सब्सिडी</p>
+                  </div>
+                  <div class="bg-emerald-50 border-2 border-emeraldBrand rounded-xl p-3">
+                    <p class="text-emerald-800 text-xs">3 kW या अधिक</p>
+                    <p class="text-xl text-emeraldBrand mt-0.5">₹98,000</p>
+                    <p class="text-[11px] text-emerald-800">अधिकतम सब्सिडी</p>
+                  </div>
+                </div>
+
+                <p class="text-xs font-bold text-slate-500 pt-3">
+                  (टिप: अपनी पोस्टर इमेज दिखाने के लिए इसी फ़ोल्डर में <code>solar.png</code> रखें या बाएं पैनल से अपलोड करें)
+                </p>
+              </div>
+            </div>
+
+            <!-- Single-Line Compact Navy Footer Bar (NEVER WRAPS OR SPLITS) -->
+            <footer class="page-footer-bar text-xs sm:text-sm font-extrabold">
+              <span>☀️ आदित्य सोलर सॉल्यूशन <span class="text-amber-300 font-bold">(Aditya Solar Solution)</span></span>
+              <span>📞 WhatsApp / कॉल: <span class="text-amber-300">9507675743</span> &nbsp;|&nbsp; ⚡ <span class="text-emerald-300">Amaze (Luminous)</span></span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- =========================================================== -->
+        <!-- PAGE 2: CASH + SUBSIDY QUOTATION PAGE (SELECTED kW ONLY)    -->
+        <!-- =========================================================== -->
+        <section id="page2" class="a4-page">
+          <div class="page-frame page-frame-navy">
+            <!-- Vibrant Top Header Banner -->
+            <header class="bg-gradient-to-r from-navy via-[#15395b] to-navy text-white px-5 py-3.5 flex items-center justify-between gap-3 border-b-4 border-amber-400">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">☀️</span>
+                  <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">
+                    आदित्य सोलर सॉल्यूशन
+                  </h1>
+                </div>
+                <p class="text-xs font-bold text-amber-300 mt-1">
+                  पीएम सूर्य घर मुफ्त बिजली योजना — आधिकारिक सोलर कोटेशन
+                </p>
+              </div>
+              <div class="text-right space-y-1 shrink-0">
+                <span class="inline-block bg-amber-400 text-navy text-xs font-black px-3 py-1 rounded-full shadow-sm">
+                  ⚡ Amaze (Luminous)
+                </span>
+                <p class="text-[11px] text-slate-200 font-semibold">
+                  दिनांक: <span id="quoteDate" class="text-white font-extrabold"></span>
+                </p>
+              </div>
+            </header>
+
+            <!-- Page 2 Main Content (Comfortably spaced to fill A4 without overflow) -->
+            <div class="flex-1 flex flex-col justify-between p-4 sm:p-5 gap-3">
+
+              <!-- Customer Name (if entered) + Plan Title Strip -->
+              <div class="space-y-2">
+                <div id="quoteCustomerRow" class="hidden bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-1.5 flex items-center justify-between text-xs font-bold">
+                  <span class="text-slate-600">👤 सेवा में (ग्राहक का नाम):</span>
+                  <span id="quoteCustomerName" class="text-navy font-black text-sm"></span>
+                </div>
+
+                <div id="plantTitleBanner" class="rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 px-4 py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <h2 id="plantTitle" class="text-lg sm:text-xl font-black text-navy leading-snug">
+                      ☀️ 3 kW ऑन-ग्रिड सोलर प्लांट (नेट-ऑफ / 0-0 सिस्टम)
+                    </h2>
+                    <p id="plantSubtitle" class="text-xs font-bold text-amber-900 mt-0.5">
+                      बिजली कटने पर नेट-ऑफ (बिना बैटरी) • बिजली बिल में भारी बचत
+                    </p>
+                  </div>
+                  <span id="plantTypeBadge" class="shrink-0 bg-navy text-amber-300 text-xs font-extrabold px-3 py-1.5 rounded-lg">
+                    ऑन-ग्रिड
+                  </span>
+                </div>
+              </div>
+
+              <!-- 3 Large Bold Pricing Cards (Cash + Subsidy First!) -->
+              <div class="grid grid-cols-3 gap-3">
+                <!-- Card 1: Total Package Price (NO per-watt rate!) -->
+                <div class="rounded-xl border-2 border-slate-200 bg-slate-50 p-3.5 flex flex-col justify-between">
+                  <p class="text-xs font-extrabold text-slate-600">💰 कुल पैकेज कीमत</p>
+                  <div class="mt-1.5">
+                    <p id="qOriginalPrice" class="hidden text-xs font-bold text-slate-400 line-through">₹2,25,000</p>
+                    <p id="qTotalPrice" class="text-2xl font-black text-navy leading-tight">₹2,25,000</p>
+                  </div>
+                  <p class="text-[11px] font-bold text-slate-500 mt-1">संपूर्ण इंस्टॉलेशन सहित</p>
+                </div>
+
+                <!-- Card 2: Govt Subsidy -->
+                <div class="rounded-xl border-2 border-amber-300 bg-amber-50/80 p-3.5 flex flex-col justify-between">
+                  <p class="text-xs font-extrabold text-amber-900">🏛️ सरकारी सब्सिडी*</p>
+                  <p id="qSubsidyTotal" class="text-2xl font-black text-amber-600 leading-tight mt-1.5">₹98,000</p>
+                  <p id="qSubsidySplit" class="text-[10.5px] font-extrabold text-amber-950 mt-1">केंद्र: ₹78,000 + बिहार: ₹20,000</p>
+                </div>
+
+                <!-- Card 3: Net Effective Cost -->
+                <div class="rounded-xl border-2 border-emeraldBrand bg-gradient-to-br from-emerald-500 to-emerald-600 text-white p-3.5 flex flex-col justify-between shadow-sm">
+                  <p class="text-xs font-extrabold text-emerald-100">✅ सब्सिडी के बाद प्रभावी लागत</p>
+                  <p id="qNetCost" class="text-2xl font-black text-white leading-tight mt-1.5">₹1,27,000</p>
+                  <p class="text-[11px] font-bold text-emerald-100 mt-1">सीधी सरकारी बचत के बाद</p>
+                </div>
+              </div>
+
+              <!-- Package & Warranty Section -->
+              <div class="rounded-xl border-2 border-slate-200 bg-white overflow-hidden">
+                <div class="bg-navy text-white px-4 py-2 flex items-center justify-between">
+                  <h3 class="text-xs sm:text-sm font-extrabold">📦 इस पैकेज में आपको क्या-क्या मिलेगा — Amaze (Luminous)</h3>
+                  <span class="text-[11px] font-bold text-amber-300">100% ओरिजिनल ब्रांड</span>
+                </div>
+                <div class="p-3 space-y-2.5">
+                  <div id="qPackageGrid" class="grid grid-cols-2 gap-2 text-xs font-bold text-slate-800"></div>
+                  <!-- Bold Warranty / Guarantee Pills -->
+                  <div id="qWarrantyPills" class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100"></div>
+                </div>
+              </div>
+
+              <!-- Clean Subsidy Table (Highlighting Current Row) -->
+              <div class="rounded-xl border border-slate-200 overflow-hidden">
+                <div class="bg-amber-500 text-navy px-3.5 py-1.5 flex items-center justify-between">
+                  <h3 class="text-xs font-black">🏛️ पीएम सूर्य घर सरकारी सब्सिडी तालिका (केंद्र + बिहार सरकार)</h3>
+                  <span class="text-[10.5px] font-extrabold">अधिकतम ₹98,000*</span>
+                </div>
+                <table class="w-full text-center border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-navy font-extrabold border-b border-slate-200">
+                      <th class="py-1.5 px-2">सोलर प्लांट क्षमता</th>
+                      <th class="py-1.5 px-2">केंद्र सरकार सब्सिडी</th>
+                      <th class="py-1.5 px-2">बिहार सरकार सब्सिडी</th>
+                      <th class="py-1.5 px-2">कुल सरकारी सब्सिडी</th>
+                    </tr>
+                  </thead>
+                  <tbody id="qSubsidyTableBody" class="divide-y divide-slate-200 font-bold">
+                    <tr data-row="1">
+                      <td class="py-1.5 px-2">1 kW प्लांट</td>
+                      <td class="py-1.5 px-2">₹30,000</td>
+                      <td class="py-1.5 px-2">₹10,000</td>
+                      <td class="py-1.5 px-2 font-black text-emeraldBrand">₹40,000</td>
+                    </tr>
+                    <tr data-row="2">
+                      <td class="py-1.5 px-2">2 kW प्लांट</td>
+                      <td class="py-1.5 px-2">₹60,000</td>
+                      <td class="py-1.5 px-2">₹20,000</td>
+                      <td class="py-1.5 px-2 font-black text-emeraldBrand">₹80,000</td>
+                    </tr>
+                    <tr data-row="3">
+                      <td class="py-1.5 px-2">3 kW से 5 kW (या अधिक)</td>
+                      <td class="py-1.5 px-2">₹78,000</td>
+                      <td class="py-1.5 px-2">₹20,000</td>
+                      <td class="py-1.5 px-2 font-black text-emeraldBrand">₹98,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Key Benefits + 4-Step Application Process -->
+              <div class="space-y-2">
+                <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-extrabold text-navy">
+                  <div class="bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-1.5">💡 बिजली बिल में भारी बचत</div>
+                  <div class="bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-1.5">🌿 स्वच्छ हरित ऊर्जा</div>
+                  <div class="bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-1.5">📈 अतिरिक्त बिजली पर आय</div>
+                  <div class="bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-1.5">🛡️ 25 साल टिकाऊ प्रणाली</div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-center text-[11.5px] font-extrabold text-navy">
+                  📋 <span class="text-amber-700">सरल प्रक्रिया:</span> 1️⃣ ऑनलाइन रजिस्ट्रेशन &nbsp;→&nbsp; 2️⃣ तकनीकी सर्वे &nbsp;→&nbsp; 3️⃣ नेट मीटरिंग &nbsp;→&nbsp; 4️⃣ खाते में सीधी सब्सिडी
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Single-Line Footer Bar -->
+            <footer class="page-footer-bar text-xs sm:text-sm font-extrabold">
+              <span>☀️ आदित्य सोलर सॉल्यूशन</span>
+              <span>📞 बुकिंग व जानकारी के लिए WhatsApp / कॉल करें: <span class="text-amber-300">9507675743</span></span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- =========================================================== -->
+        <!-- PAGE 3: DEDICATED ATTRACTIVE EMI & BANK LOAN PAGE           -->
+        <!-- =========================================================== -->
+        <section id="page3" class="a4-page">
+          <div class="page-frame page-frame-emerald">
+            <!-- Bold Emerald/Teal Header Banner -->
+            <header class="bg-gradient-to-r from-emerald-700 via-teal-700 to-navy text-white px-5 py-4 flex items-center justify-between gap-3 border-b-4 border-amber-400">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight">
+                  🏦 EMI सुविधा उपलब्ध
+                </h2>
+                <p class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5">
+                  आसान किश्तों में सोलर लगवाएं • 10 वर्ष (120 महीने) की सरल बैंक लोन सुविधा
+                </p>
+              </div>
+              <div class="text-right shrink-0">
+                <span id="p3PlanBadge" class="inline-block bg-amber-400 text-navy text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-full shadow-sm">
+                  3 kW ऑन-ग्रिड
+                </span>
+                <p id="p3PriceSub" class="text-[11px] font-bold text-emerald-100 mt-1">
+                  कुल पैकेज: ₹2,25,000
+                </p>
+              </div>
+            </header>
+
+            <!-- Page 3 Main Body -->
+            <div class="flex-1 flex flex-col justify-between p-5 gap-4">
+
+              <!-- 4 Large, Well-Spaced EMI Metric Cards (2x2 Grid) -->
+              <div class="grid grid-cols-2 gap-4">
+                <!-- 1. Down Payment -->
+                <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+                  <p id="p3DpLabel" class="text-xs sm:text-sm font-extrabold text-slate-600">💵 डाउन पेमेंट (20%*)</p>
+                  <p id="p3DpVal" class="text-3xl font-black text-navy mt-2">₹45,000</p>
+                  <p class="text-xs font-bold text-slate-500 mt-1">शुरुआती भुगतान राशि</p>
+                </div>
+
+                <!-- 2. Bank Loan Amount -->
+                <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+                  <p class="text-xs sm:text-sm font-extrabold text-slate-600">🏦 बैंक लोन राशि</p>
+                  <p id="p3LoanVal" class="text-3xl font-black text-navy mt-2">₹1,80,000</p>
+                  <p class="text-xs font-bold text-slate-500 mt-1">अवधि: 10 वर्ष (120 महीने)</p>
+                </div>
+
+                <!-- 3. Special Interest Rate (Extra Attractive Glowing Gold-Emerald Card) -->
+                <div class="rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-4 shadow-md flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="text-xs sm:text-sm font-extrabold text-emerald-950">✨ विशेष ब्याज दर</p>
+                    <span id="p3RateBadge" class="text-[11px] font-black bg-gradient-to-r from-amber-500 to-orange-500 text-white px-2.5 py-0.5 rounded-full shadow-sm">
+                      🔥 सबसे कम ब्याज
+                    </span>
+                  </div>
+                  <p id="p3RateVal" class="text-3xl font-black text-emeraldBrand mt-2 leading-none">
+                    5.75% <span class="text-sm font-extrabold text-emerald-800">प्रति वर्ष</span>
+                  </p>
+                  <p id="p3RateSub" class="text-xs font-extrabold text-amber-800 mt-1.5">
+                    ₹2 लाख तक फिक्स (10 वर्ष)
+                  </p>
+                </div>
+
+                <!-- 4. Monthly EMI (Extra Bold Highlighted Card) -->
+                <div class="rounded-2xl border-2 border-navy bg-gradient-to-br from-navy to-[#183f63] text-white p-4 shadow-md flex flex-col justify-between">
+                  <p class="text-xs sm:text-sm font-extrabold text-amber-300">📅 मासिक EMI (120 महीने)</p>
+                  <p id="p3EmiVal" class="text-3xl font-black text-white mt-2 leading-none">₹1,976 <span class="text-sm font-bold text-slate-200">/ माह</span></p>
+                  <p class="text-xs font-bold text-emerald-300 mt-1.5">आसान मासिक किश्त</p>
+                </div>
+              </div>
+
+              <!-- 1 Month Post-Subsidy: ONLY 2 CLEAR & EASY OPTIONS -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-black text-navy">
+                    🎯 1 महीने बाद सब्सिडी आने पर केवल 2 आसान विकल्प:
+                  </h3>
+                  <span id="p3SubsidyPill" class="text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full">
+                    सब्सिडी: ₹98,000
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                  <!-- Option 1 -->
+                  <div class="rounded-2xl border-2 border-slate-200 bg-white p-4 shadow-sm">
+                    <p class="text-sm sm:text-base font-black text-navy flex items-center gap-2">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-navy text-white text-xs font-black shrink-0">1</span>
+                      💵 पूरी सब्सिडी अपने पास रखें और आसान EMI भरते रहें
+                    </p>
+                    <p id="p3Opt1Desc" class="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed mt-1.5 pl-8">
+                      1 महीने बाद आने वाली पूरी सब्सिडी (₹98,000) सीधे अपने बैंक खाते में सुरक्षित रखें और हर महीने वही आसान ₹1,976/माह EMI आराम से भरते रहें।
+                    </p>
+                  </div>
+
+                  <!-- Option 2 -->
+                  <div class="rounded-2xl border-2 border-emeraldBrand bg-gradient-to-r from-emerald-50 to-teal-50 p-4 shadow-sm">
+                    <p class="text-sm sm:text-base font-black text-emerald-950 flex items-center gap-2">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emeraldBrand text-white text-xs font-black shrink-0">2</span>
+                      🎯 पूरी सब्सिडी + बची हुई राशि जमा करके लोन तुरंत क्लोज़ करवाएं
+                    </p>
+                    <p id="p3Opt2Desc" class="text-xs sm:text-sm font-semibold text-emerald-950 leading-relaxed mt-1.5 pl-8">
+                      1 महीने बाद पूरी सब्सिडी (₹98,000) + शेष बकाया राशि (₹80,887) एकमुश्त जमा करके लोन तुरंत बंद करवा लें और लगभग ₹56,239 का पूरा ब्याज बचाएं!
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Highlighted Summary Comparison Box -->
+              <div class="rounded-2xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 border-2 border-amber-300 p-4 grid grid-cols-2 gap-4 text-center">
+                <div class="border-r border-amber-200 pr-2">
+                  <p class="text-xs font-extrabold text-slate-600">📊 10 वर्ष में कुल अनुमानित ब्याज</p>
+                  <p id="p3TotalInterest10Y" class="text-2xl font-black text-navy mt-1">₹57,102</p>
+                  <p class="text-[11px] font-bold text-slate-500">जब पूरी EMI 10 साल तक चले</p>
+                </div>
+                <div class="pl-2">
+                  <p class="text-xs font-extrabold text-emerald-900">💰 1 माह बाद लोन क्लोज़ करने पर ब्याज बचत</p>
+                  <p id="p3InterestSaved" class="text-2xl font-black text-emeraldBrand mt-1">₹56,239</p>
+                  <p class="text-[11px] font-bold text-emerald-800">सीधी ब्याज की महा-बचत!</p>
+                </div>
+              </div>
+
+              <!-- Clear Terms & Conditions Box -->
+              <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-[11.5px] font-semibold text-slate-700 leading-relaxed">
+                📌 <strong class="text-navy">महत्वपूर्ण नियम व शर्तें:</strong> *नोट: लोन के लिए न्यूनतम 20% डाउन पेमेंट लागू है (ग्राहक इच्छानुसार अधिक डाउन पेमेंट दे सकते हैं या 0% से पूर्ण EMI अनुमान देख सकते हैं)। ₹2 लाख तक के लोन पर 5.75% (न्यूनतम 10 वर्ष) तथा ₹2 लाख से अधिक के लोन पर बैंक नियमानुसार 6.75% से 9% तक ब्याज दर लागू होती है। सब्सिडी सरकारी पोर्टल एवं बैंक प्रक्रिया के अनुसार सीधे खाते में प्राप्त होती है।
+              </div>
+
+            </div>
+
+            <!-- Single-Line Dark Navy Footer Bar -->
+            <footer class="page-footer-bar text-xs sm:text-sm font-extrabold">
+              <span>☀️ आदित्य सोलर सॉल्यूशन</span>
+              <span>📞 लोन व बुकिंग के लिए WhatsApp / कॉल करें: <span class="text-amber-300">9507675743</span></span>
+            </footer>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 bg-navy text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2 opacity-0 pointer-events-none translate-y-2 transition-all duration-200">
+    <span>✅</span>
+    <span id="toastMsg">मैसेज कॉपी हो गया!</span>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    (function () {
+      // System Configuration (Secret Dealer Per-Watt Rates Never Shown to Customer)
+      const SYSTEM_CONFIG = {
+        ongrid: {
+          nameHindi: 'ऑन-ग्रिड सोलर प्लांट',
+          shortHindi: 'ऑन-ग्रिड',
+          fileTag: 'OnGrid',
+          defaultRate: 75,
+          capacities: [1, 2, 3, 4, 5],
+          panelsByKw: { 1: 2, 2: 4, 3: 6, 4: 8, 5: 9 },
+          titleSuffix: '(नेट-ऑफ / 0-0 सिस्टम)',
+          subtitle: 'ग्रिड कटने पर नेट-ऑफ (0/0 — बिना बैटरी) • बिजली बिल में भारी बचत',
+        },
+        hybrid: {
+          nameHindi: 'हाइब्रिड सोलर प्लांट',
+          shortHindi: 'हाइब्रिड',
+          fileTag: 'Hybrid',
+          defaultRate: 86,
+          capacities: [3, 5],
+          panelsByKw: { 3: 6, 5: 9 },
+          batteryByKw: { 3: '4 बैटरी (150 Ah)', 5: '4 बैटरी (200 Ah)' },
+          titleSuffix: '(बैटरी बैकअप के साथ)',
+          subtitle: 'लाइट कटने पर भी 24x7 बैटरी बैकअप + बिजली बिल में भारी बचत',
+        },
+      };
+
+      // State
+      const state = {
+        systemType: 'ongrid',
+        kw: 3,
+        customRates: { ongrid: 75, hybrid: 86 },
+        discount: 0,
+        customerName: '',
+        customerPhone: '',
+        showPoster: true,
+        emiEnabled: true,
+        dpPercent: 20,
+        dpCustomAmount: null,
+        highSlabRate: 9.0,
+        tenureYears: 10,
+        customFileName: false,
+      };
+
+      let computed = {};
+
+      // DOM References
+      const els = {
+        btnOnGrid: document.getElementById('btnOnGrid'),
+        btnHybrid: document.getElementById('btnHybrid'),
+        kwChipsContainer: document.getElementById('kwChipsContainer'),
+        ratePerWattInput: document.getElementById('ratePerWattInput'),
+        rateMinusBtn: document.getElementById('rateMinusBtn'),
+        ratePlusBtn: document.getElementById('ratePlusBtn'),
+        resetRateBtn: document.getElementById('resetRateBtn'),
+        discountInput: document.getElementById('discountInput'),
+        dealerTotalPrice: document.getElementById('dealerTotalPrice'),
+        customerNameInput: document.getElementById('customerNameInput'),
+        customerPhoneInput: document.getElementById('customerPhoneInput'),
+
+        showPosterToggle: document.getElementById('showPosterToggle'),
+        posterFileInput: document.getElementById('posterFileInput'),
+        posterImg: document.getElementById('posterImg'),
+        posterFallback: document.getElementById('posterFallback'),
+
+        emiToggle: document.getElementById('emiToggle'),
+        emiControlsPanel: document.getElementById('emiControlsPanel'),
+        dpPctLabel: document.getElementById('dpPctLabel'),
+        dpAmtLabel: document.getElementById('dpAmtLabel'),
+        dpPresetBtns: document.querySelectorAll('.dp-preset-btn'),
+        dpSlider: document.getElementById('dpSlider'),
+        dpInput: document.getElementById('dpInput'),
+        dpRupeeInput: document.getElementById('dpRupeeInput'),
+        dealerLoanLabel: document.getElementById('dealerLoanLabel'),
+        dealerRateLabel: document.getElementById('dealerRateLabel'),
+        highSlabBox: document.getElementById('highSlabBox'),
+        highSlabVal: document.getElementById('highSlabVal'),
+        rateSlider: document.getElementById('rateSlider'),
+        smartSlabBtn: document.getElementById('smartSlabBtn'),
+
+        pdfFileNameInput: document.getElementById('pdfFileNameInput'),
+        resetFileNameBtn: document.getElementById('resetFileNameBtn'),
+
+        print3PageBtn: document.getElementById('print3PageBtn'),
+        print2PageBtn: document.getElementById('print2PageBtn'),
+        waCashBtn: document.getElementById('waCashBtn'),
+        waEmiBtn: document.getElementById('waEmiBtn'),
+        copyAllBtn: document.getElementById('copyAllBtn'),
+
+        // Pages
+        page1: document.getElementById('page1'),
+        page2: document.getElementById('page2'),
+        page3: document.getElementById('page3'),
+
+        // Page 2 Elements
+        quoteDate: document.getElementById('quoteDate'),
+        quoteCustomerRow: document.getElementById('quoteCustomerRow'),
+        quoteCustomerName: document.getElementById('quoteCustomerName'),
+        plantTitle: document.getElementById('plantTitle'),
+        plantSubtitle: document.getElementById('plantSubtitle'),
+        plantTypeBadge: document.getElementById('plantTypeBadge'),
+        qOriginalPrice: document.getElementById('qOriginalPrice'),
+        qTotalPrice: document.getElementById('qTotalPrice'),
+        qSubsidyTotal: document.getElementById('qSubsidyTotal'),
+        qSubsidySplit: document.getElementById('qSubsidySplit'),
+        qNetCost: document.getElementById('qNetCost'),
+        qPackageGrid: document.getElementById('qPackageGrid'),
+        qWarrantyPills: document.getElementById('qWarrantyPills'),
+        qSubsidyTableBody: document.getElementById('qSubsidyTableBody'),
+
+        // Page 3 Elements
+        p3PlanBadge: document.getElementById('p3PlanBadge'),
+        p3PriceSub: document.getElementById('p3PriceSub'),
+        p3DpLabel: document.getElementById('p3DpLabel'),
+        p3DpVal: document.getElementById('p3DpVal'),
+        p3LoanVal: document.getElementById('p3LoanVal'),
+        p3RateBadge: document.getElementById('p3RateBadge'),
+        p3RateVal: document.getElementById('p3RateVal'),
+        p3RateSub: document.getElementById('p3RateSub'),
+        p3EmiVal: document.getElementById('p3EmiVal'),
+        p3SubsidyPill: document.getElementById('p3SubsidyPill'),
+        p3Opt1Desc: document.getElementById('p3Opt1Desc'),
+        p3Opt2Desc: document.getElementById('p3Opt2Desc'),
+        p3TotalInterest10Y: document.getElementById('p3TotalInterest10Y'),
+        p3InterestSaved: document.getElementById('p3InterestSaved'),
+
+        toast: document.getElementById('toast'),
+        toastMsg: document.getElementById('toastMsg'),
+      };
+
+      // Poster image fallback: solar.png -> solar.webp -> built-in Hindi card
+      els.posterImg.addEventListener('error', function () {
+        if (!this.dataset.triedWebp) {
+          this.dataset.triedWebp = '1';
+          this.src = 'solar.webp';
+        } else {
+          this.classList.add('hidden');
+          els.posterFallback.classList.remove('hidden');
+        }
+      });
+
+      // Format INR (en-IN)
+      function formatINR(num) {
+        const rounded = Math.round(num || 0);
+        return '₹' + rounded.toLocaleString('en-IN');
+      }
+
+      // Today's Date in Hindi Format
+      function setTodayDate() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        els.quoteDate.textContent = `${dd}/${mm}/${yyyy}`;
+      }
+
+      // Subsidy Calculation (Centre + Bihar)
+      function getSubsidy(kw) {
+        if (kw === 1) return { centre: 30000, bihar: 10000, total: 40000, rowKey: '1' };
+        if (kw === 2) return { centre: 60000, bihar: 20000, total: 80000, rowKey: '2' };
+        return { centre: 78000, bihar: 20000, total: 98000, rowKey: '3' };
+      }
+
+      // Standard Reducing-Balance EMI
+      function calcEMI(P, annualRate, n) {
+        if (P <= 0 || n <= 0) return 0;
+        const r = annualRate / 100 / 12;
+        if (r === 0) return P / n;
+        const f = Math.pow(1 + r, n);
+        return (P * r * f) / (f - 1);
+      }
+
+      // Auto PDF Filename Generator: Solar_Plan_Subsidy_${kw}kW_${type}_${mode}_${DDMM}_${HHMM}
+      function generateAutoFileName(forceEmi) {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const hh = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        const typeTag = SYSTEM_CONFIG[state.systemType].fileTag;
+        const isEmi = typeof forceEmi === 'boolean' ? forceEmi : state.emiEnabled;
+        const modeTag = isEmi ? 'Cash_EMI' : 'Cash';
+        return `Solar_Plan_Subsidy_${state.kw}kW_${typeTag}_${modeTag}_${dd}${mm}_${hh}${min}`;
+      }
+
+      function syncPdfFileName(forceEmi) {
+        if (!state.customFileName || typeof forceEmi === 'boolean') {
+          const fname = generateAutoFileName(forceEmi);
+          els.pdfFileNameInput.value = fname;
+          document.title = fname;
+        } else {
+          document.title = els.pdfFileNameInput.value.trim() || generateAutoFileName(forceEmi);
+        }
+      }
+
+      // Render Capacity Buttons
+      function renderCapacityChips() {
+        const caps = SYSTEM_CONFIG[state.systemType].capacities;
+        els.kwChipsContainer.className = caps.length === 2 ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-5 gap-1.5';
+        els.kwChipsContainer.innerHTML = '';
+        caps.forEach((kw) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = state.kw === kw;
+          btn.className = isActive
+            ? 'py-2 rounded-xl text-xs sm:text-sm font-black bg-navy text-amber-300 border-2 border-navy shadow-sm transition'
+            : 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-50 text-slate-700 border-2 border-slate-200 hover:border-navy transition';
+          btn.textContent = `${kw} kW`;
+          btn.addEventListener('click', () => {
+            state.kw = kw;
+            state.dpCustomAmount = null;
+            updateAll();
+          });
+          els.kwChipsContainer.appendChild(btn);
+        });
+      }
+
+      // Build Package Items & Warranty Pills strictly for selected kW & type
+      function getPackageSpecs(type, kw) {
+        const cfg = SYSTEM_CONFIG[type];
+        const panels = cfg.panelsByKw[kw] || kw * 2;
+        if (type === 'ongrid') {
+          return {
+            items: [
+              `☀️ ${panels} सोलर पैनल (540–550W)`,
+              `⚡ ${kw} kW ऑन-ग्रिड इन्वर्टर`,
+              `🛠️ संपूर्ण इंस्टॉलेशन व नेट मीटरिंग`,
+              `🔌 ग्रिड कटने पर नेट-ऑफ (0/0 — बिना बैटरी)`,
+            ],
+            warranties: [
+              '☀️ सोलर पैनल: 25 साल गारंटी',
+              '⚡ इन्वर्टर: 10 साल वारंटी',
+              '🛠️ इंस्टॉलेशन: 10 साल',
+              '🔧 5 साल फ्री कॉस्ट मेंटेनेंस',
+            ],
+          };
+        } else {
+          const batteryText = cfg.batteryByKw[kw] || '4 बैटरी';
+          return {
+            items: [
+              `☀️ ${panels} सोलर पैनल (540–550W)`,
+              `🔋 ${batteryText}`,
+              `⚡ ${kw} kVA हाइब्रिड इन्वर्टर`,
+              `🛠️ संपूर्ण इंस्टॉलेशन + 24x7 बैकअप`,
+            ],
+            warranties: [
+              '☀️ सोलर पैनल: 25 साल गारंटी',
+              '🔋 बैटरी: 5 साल गारंटी',
+              '⚡ इन्वर्टर: 10 साल वारंटी',
+              '🛠️ इंस्टॉलेशन: 10 साल',
+              '🔧 5 साल फ्री कॉस्ट मेंटेनेंस',
+            ],
+          };
+        }
+      }
+
+      // Main Update Function
+      function updateAll() {
+        const cfg = SYSTEM_CONFIG[state.systemType];
+        const ratePerW = state.customRates[state.systemType];
+
+        // 1. Price & Subsidy
+        const basePrice = Math.round(state.kw * 1000 * ratePerW);
+        const appliedDiscount = Math.min(Math.max(0, state.discount), basePrice);
+        const totalPrice = Math.max(0, basePrice - appliedDiscount);
+        const subsidy = getSubsidy(state.kw);
+        const netCost = Math.max(0, totalPrice - subsidy.total);
+
+        // 2. EMI & Loan Math (10 years / 120 months, exact reducing balance)
+        let dpAmount = state.dpCustomAmount !== null
+          ? Math.min(Math.max(0, Math.round(state.dpCustomAmount)), totalPrice)
+          : Math.round((totalPrice * state.dpPercent) / 100);
+        const dpPctDisplay = totalPrice > 0 ? Math.round((dpAmount / totalPrice) * 100) : 0;
+
+        const loanAmount = Math.max(0, totalPrice - dpAmount);
+        const isHighSlab = loanAmount > 200000;
+        const interestRate = isHighSlab ? state.highSlabRate : 5.75;
+        const months = state.tenureYears * 12;
+
+        const monthlyEmi = calcEMI(loanAmount, interestRate, months);
+        const totalPayment10Y = monthlyEmi * months;
+        const totalInterest10Y = Math.max(0, totalPayment10Y - loanAmount);
+
+        // Exact Month-1 Balance & Instant Closure Math
+        const monthlyRate = interestRate / 100 / 12;
+        const month1Interest = loanAmount * monthlyRate;
+        const balAfterM1 = Math.max(0, loanAmount + month1Interest - monthlyEmi);
+        const extraToClose = Math.max(0, balAfterM1 - subsidy.total);
+        const interestSavedOnClose = Math.max(0, totalInterest10Y - month1Interest);
+
+        // 3. Update Dealer Panel UI
+        if (state.systemType === 'ongrid') {
+          els.btnOnGrid.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-amber-500 bg-amber-50 text-navy transition shadow-sm';
+          els.btnHybrid.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-emerald-500 transition';
+        } else {
+          els.btnHybrid.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-emeraldBrand bg-emerald-50 text-navy transition shadow-sm';
+          els.btnOnGrid.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-amber-500 transition';
+        }
+
+        renderCapacityChips();
+        els.ratePerWattInput.value = ratePerW;
+        els.dealerTotalPrice.textContent = formatINR(totalPrice);
+
+        // EMI Controls UI
+        els.emiToggle.checked = state.emiEnabled;
+        els.emiControlsPanel.classList.toggle('hidden', !state.emiEnabled);
+        els.dpPctLabel.textContent = `${dpPctDisplay}%`;
+        els.dpAmtLabel.textContent = formatINR(dpAmount);
+        els.dpSlider.value = dpPctDisplay;
+        els.dpInput.value = dpPctDisplay;
+        els.dpRupeeInput.value = dpAmount;
+
+        els.dpPresetBtns.forEach((btn) => {
+          const val = parseInt(btn.dataset.dp, 10);
+          if (state.dpCustomAmount === null && state.dpPercent === val) {
+            btn.className = 'dp-preset-btn py-1.5 rounded-lg text-[11px] font-extrabold border border-navy bg-navy text-white transition';
+          } else {
+            btn.className = 'dp-preset-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:border-navy transition';
+          }
+        });
+
+        els.dealerLoanLabel.textContent = formatINR(loanAmount);
+        els.dealerRateLabel.textContent = isHighSlab ? `${interestRate}% (₹2 लाख से ऊपर)` : '5.75% (₹2 लाख तक फिक्स)';
+        els.highSlabBox.classList.toggle('hidden', !isHighSlab);
+        els.highSlabVal.textContent = `${state.highSlabRate.toFixed(2)}%`;
+        els.rateSlider.value = state.highSlabRate;
+
+        // 4. Toggle Page Visibility
+        els.page1.classList.toggle('page-hidden', !state.showPoster);
+        els.page3.classList.toggle('page-hidden', !state.emiEnabled);
+
+        // 5. Update Page 2 (Cash + Subsidy)
+        const trimmedName = state.customerName.trim();
+        if (trimmedName) {
+          els.quoteCustomerRow.classList.remove('hidden');
+          els.quoteCustomerName.textContent = trimmedName;
+        } else {
+          els.quoteCustomerRow.classList.add('hidden');
+        }
+
+        const icon = state.systemType === 'ongrid' ? '☀️' : '🔋';
+        els.plantTitle.textContent = `${icon} ${state.kw} kW ${cfg.nameHindi} ${cfg.titleSuffix}`;
+        els.plantSubtitle.textContent = cfg.subtitle;
+        els.plantTypeBadge.textContent = cfg.shortHindi;
+
+        if (appliedDiscount > 0) {
+          els.qOriginalPrice.classList.remove('hidden');
+          els.qOriginalPrice.textContent = formatINR(basePrice);
+        } else {
+          els.qOriginalPrice.classList.add('hidden');
+        }
+        els.qTotalPrice.textContent = formatINR(totalPrice);
+        els.qSubsidyTotal.textContent = formatINR(subsidy.total);
+        els.qSubsidySplit.textContent = `केंद्र: ${formatINR(subsidy.centre)} + बिहार: ${formatINR(subsidy.bihar)}`;
+        els.qNetCost.textContent = formatINR(netCost);
+
+        // Package Specs & Warranty Pills
+        const specs = getPackageSpecs(state.systemType, state.kw);
+        els.qPackageGrid.innerHTML = specs.items
+          .map((item) => `<div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center gap-1.5">${item}</div>`)
+          .join('');
+        els.qWarrantyPills.innerHTML = specs.warranties
+          .map((w) => `<span class="text-[11px] font-extrabold bg-emerald-50 text-emerald-900 border border-emerald-200 px-2.5 py-1 rounded-full">${w}</span>`)
+          .join('');
+
+        // Highlight Selected Subsidy Row
+        const rows = els.qSubsidyTableBody.querySelectorAll('tr');
+        rows.forEach((tr) => {
+          if (tr.dataset.row === subsidy.rowKey) {
+            tr.className = 'bg-emerald-50 text-navy font-black';
+          } else {
+            tr.className = 'bg-white text-slate-600 font-semibold';
+          }
+        });
+
+        // 6. Update Page 3 (EMI & Loan)
+        els.p3PlanBadge.textContent = `${state.kw} kW ${cfg.shortHindi}`;
+        els.p3PriceSub.textContent = `कुल पैकेज: ${formatINR(totalPrice)}`;
+        els.p3DpLabel.textContent = `💵 डाउन पेमेंट (${dpPctDisplay}%*)`;
+        els.p3DpVal.textContent = formatINR(dpAmount);
+        els.p3LoanVal.textContent = formatINR(loanAmount);
+
+        if (isHighSlab) {
+          els.p3RateBadge.textContent = 'बैंक स्लैब (6.75%–9%)';
+          els.p3RateSub.textContent = '₹2 लाख से अधिक लोन (10 वर्ष)';
+        } else {
+          els.p3RateBadge.textContent = '🔥 सबसे कम ब्याज';
+          els.p3RateSub.textContent = '₹2 लाख तक फिक्स (10 वर्ष)';
+        }
+        els.p3RateVal.innerHTML = `${interestRate}% <span class="text-sm font-extrabold text-emerald-800">प्रति वर्ष</span>`;
+        els.p3EmiVal.innerHTML = `${formatINR(monthlyEmi)} <span class="text-sm font-bold text-slate-200">/ माह</span>`;
+        els.p3SubsidyPill.textContent = `सब्सिडी: ${formatINR(subsidy.total)}`;
+
+        els.p3Opt1Desc.textContent = `1 महीने बाद आने वाली पूरी सब्सिडी (${formatINR(subsidy.total)}) सीधे अपने बैंक खाते में सुरक्षित रखें और हर महीने वही आसान ${formatINR(monthlyEmi)}/माह EMI आराम से भरते रहें।`;
+
+        els.p3Opt2Desc.textContent = extraToClose > 0
+          ? `1 महीने बाद पूरी सब्सिडी (${formatINR(subsidy.total)}) + शेष बकाया राशि (लगभग ${formatINR(extraToClose)}) एकमुश्त जमा करके लोन तुरंत बंद करवा लें और लगभग ${formatINR(interestSavedOnClose)} का पूरा ब्याज बचाएं!`
+          : `1 महीने बाद पूरी सब्सिडी (${formatINR(subsidy.total)}) जमा करते ही आपका पूरा लोन तुरंत बंद हो जाएगा और लगभग ${formatINR(interestSavedOnClose)} का पूरा ब्याज बचेगा!`;
+
+        els.p3TotalInterest10Y.textContent = formatINR(totalInterest10Y);
+        els.p3InterestSaved.textContent = formatINR(interestSavedOnClose);
+
+        // Store Computed Summary for WhatsApp & Copy
+        computed = {
+          customerName: trimmedName,
+          systemTitle: `${state.kw} kW ${cfg.nameHindi} — Amaze (Luminous)`,
+          subtitle: cfg.subtitle,
+          totalPrice,
+          subsidy,
+          netCost,
+          specs,
+          dpPctDisplay,
+          dpAmount,
+          loanAmount,
+          interestRate,
+          isHighSlab,
+          monthlyEmi,
+          extraToClose,
+          totalInterest10Y,
+          interestSavedOnClose,
+        };
+
+        syncPdfFileName();
+      }
+
+      // Build WhatsApp Message (NEVER includes per-watt rate!)
+      function buildWhatsAppMessage(includeEmi) {
+        const c = computed;
+        const lines = [
+          `☀️ *आदित्य सोलर सॉल्यूशन (Aditya Solar Solution)*`,
+          `⚡ *Amaze (Luminous) अधिकृत सोलर समाधान*`,
+          `🏛️ _पीएम सूर्य घर: मुफ्त बिजली योजना कोटेशन_`,
+        ];
+
+        if (c.customerName) {
+          lines.push(`👤 ग्राहक: *${c.customerName}*`);
+        }
+
+        lines.push(
+          ``,
+          `📌 *चुना गया प्लान:* ${c.systemTitle}`,
+          `ℹ️ ${c.subtitle}`,
+          ``,
+          `💰 *नकद भुगतान एवं सरकारी सब्सिडी विवरण:*`,
+          `• कुल पैकेज कीमत: *${formatINR(c.totalPrice)}*`,
+          `• सरकारी सब्सिडी: *${formatINR(c.subsidy.total)}* (केंद्र ${formatINR(c.subsidy.centre)} + बिहार ${formatINR(c.subsidy.bihar)})`,
+          `• ✅ *सब्सिडी के बाद प्रभावी लागत: ${formatINR(c.netCost)}*`,
+          ``,
+          `📦 *पैकेज में शामिल (Amaze Luminous):*`,
+          ...c.specs.items.map((item) => `• ${item}`),
+          ``,
+          `🛡️ *वारंटी / गारंटी:*`,
+          `• ${c.specs.warranties.join(' | ')}`
+        );
+
+        if (includeEmi) {
+          const closeLine = c.extraToClose > 0
+            ? `पूरी सब्सिडी (${formatINR(c.subsidy.total)}) + शेष बकाया राशि (लगभग ${formatINR(c.extraToClose)}) जमा कर लोन तुरंत क्लोज़ करवाएं और ~${formatINR(c.interestSavedOnClose)} ब्याज बचाएं!`
+            : `पूरी सब्सिडी (${formatINR(c.subsidy.total)}) जमा करते ही पूरा लोन तुरंत क्लोज़ हो जाएगा और ~${formatINR(c.interestSavedOnClose)} ब्याज बचेगा!`;
+
+          lines.push(
+            ``,
+            `🏦 *EMI सुविधा उपलब्ध (10 वर्ष / 120 महीने):*`,
+            `• डाउन पेमेंट (${c.dpPctDisplay}%*): *${formatINR(c.dpAmount)}*`,
+            `• बैंक लोन राशि: *${formatINR(c.loanAmount)}*`,
+            `• विशेष ब्याज दर: *${c.interestRate}% प्रति वर्ष* ${c.isHighSlab ? '(₹2 लाख से ऊपर)' : '(₹2 लाख तक फिक्स — सबसे कम ब्याज)'}`,
+            `• मासिक EMI: *${formatINR(c.monthlyEmi)} / माह*`,
+            ``,
+            `🎯 *1 महीने बाद सब्सिडी आने पर 2 आसान विकल्प:*`,
+            `1️⃣ पूरी सब्सिडी (${formatINR(c.subsidy.total)}) अपने पास रखें और आराम से ${formatINR(c.monthlyEmi)}/माह EMI भरते रहें।`,
+            `2️⃣ ${closeLine}`
+          );
+        }
+
+        lines.push(
+          ``,
+          `📞 *बुकिंग एवं जानकारी के लिए WhatsApp / कॉल करें:*`,
+          `*आदित्य सोलर सॉल्यूशन — 9507675743*`
+        );
+
+        return lines.join('\n');
+      }
+
+      // Open WhatsApp (with optional 10-digit customer phone)
+      function openWhatsApp(includeEmi) {
+        const msg = encodeURIComponent(buildWhatsAppMessage(includeEmi));
+        const digits = (state.customerPhone || '').replace(/\D/g, '');
+        const url = digits.length === 10
+          ? `https://wa.me/91${digits}?text=${msg}`
+          : `https://wa.me/?text=${msg}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      // Toast Helper
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toastMsg.textContent = msg;
+        els.toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        els.toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          els.toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      // Iframe-safe Copy Helper
+      function copyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('कॉपी करने में समस्या आई');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Print Helper
+      function triggerPrint(includeEmiPage) {
+        const prevEmi = state.emiEnabled;
+        if (state.emiEnabled !== includeEmiPage) {
+          state.emiEnabled = includeEmiPage;
+          updateAll();
+        }
+        syncPdfFileName(includeEmiPage);
+        const restore = () => {
+          if (state.emiEnabled !== prevEmi) {
+            state.emiEnabled = prevEmi;
+            updateAll();
+          }
+          window.removeEventListener('afterprint', restore);
+        };
+        window.addEventListener('afterprint', restore);
+        setTimeout(() => {
+          window.print();
+        }, 80);
+      }
+
+      // Event Listeners
+      els.btnOnGrid.addEventListener('click', () => {
+        if (state.systemType === 'ongrid') return;
+        state.systemType = 'ongrid';
+        state.kw = 3;
+        state.dpCustomAmount = null;
+        updateAll();
+      });
+
+      els.btnHybrid.addEventListener('click', () => {
+        if (state.systemType === 'hybrid') return;
+        state.systemType = 'hybrid';
+        if (!SYSTEM_CONFIG.hybrid.capacities.includes(state.kw)) {
+          state.kw = 3;
+        }
+        state.dpCustomAmount = null;
+        updateAll();
+      });
+
+      els.ratePerWattInput.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val > 0) {
+          state.customRates[state.systemType] = val;
+          state.dpCustomAmount = null;
+          updateAll();
+        }
+      });
+
+      els.rateMinusBtn.addEventListener('click', () => {
+        state.customRates[state.systemType] = Math.max(1, state.customRates[state.systemType] - 1);
+        state.dpCustomAmount = null;
+        updateAll();
+      });
+
+      els.ratePlusBtn.addEventListener('click', () => {
+        state.customRates[state.systemType] = state.customRates[state.systemType] + 1;
+        state.dpCustomAmount = null;
+        updateAll();
+      });
+
+      els.resetRateBtn.addEventListener('click', () => {
+        state.customRates[state.systemType] = SYSTEM_CONFIG[state.systemType].defaultRate;
+        state.discount = 0;
+        els.discountInput.value = 0;
+        state.dpCustomAmount = null;
+        updateAll();
+      });
+
+      els.discountInput.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        state.discount = !isNaN(val) && val >= 0 ? val : 0;
+        state.dpCustomAmount = null;
+        updateAll();
+      });
+
+      els.customerNameInput.addEventListener('input', (e) => {
+        state.customerName = e.target.value;
+        updateAll();
+      });
+
+      els.customerPhoneInput.addEventListener('input', (e) => {
+        state.customerPhone = e.target.value;
+      });
+
+      els.showPosterToggle.addEventListener('change', (e) => {
+        state.showPoster = e.target.checked;
+        updateAll();
+      });
+
+      els.posterFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          els.posterImg.dataset.triedWebp = '0';
+          els.posterImg.src = ev.target.result;
+          els.posterImg.classList.remove('hidden');
+          els.posterFallback.classList.add('hidden');
+          showToast('नई पोस्टर इमेज लोड हो गई!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      els.emiToggle.addEventListener('change', (e) => {
+        state.emiEnabled = e.target.checked;
+        updateAll();
+      });
+
+      els.dpPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.dpCustomAmount = null;
+          state.dpPercent = parseInt(btn.dataset.dp, 10);
+          updateAll();
+        });
+      });
+
+      els.dpSlider.addEventListener('input', (e) => {
+        state.dpCustomAmount = null;
+        state.dpPercent = parseInt(e.target.value, 10);
+        updateAll();
+      });
+
+      els.dpInput.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!isNaN(val) && val >= 0 && val <= 80) {
+          state.dpCustomAmount = null;
+          state.dpPercent = val;
+          updateAll();
+        }
+      });
+
+      els.dpRupeeInput.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val >= 0) {
+          state.dpCustomAmount = val;
+          updateAll();
+        }
+      });
+
+      els.rateSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val)) {
+          state.highSlabRate = val;
+          updateAll();
+        }
+      });
+
+      els.smartSlabBtn.addEventListener('click', () => {
+        if (computed.totalPrice > 200000) {
+          state.dpCustomAmount = computed.totalPrice - 200000;
+          updateAll();
+          showToast('₹2 लाख लोन स्लैब (5.75%) सेट हो गया!');
+        }
+      });
+
+      els.pdfFileNameInput.addEventListener('input', () => {
+        state.customFileName = true;
+        document.title = els.pdfFileNameInput.value.trim() || generateAutoFileName();
+      });
+
+      els.resetFileNameBtn.addEventListener('click', () => {
+        state.customFileName = false;
+        syncPdfFileName();
+        showToast('ऑटो PDF फ़ाइल नाम रीसेट हो गया!');
+      });
+
+      els.print3PageBtn.addEventListener('click', () => triggerPrint(true));
+      els.print2PageBtn.addEventListener('click', () => triggerPrint(false));
+      els.waCashBtn.addEventListener('click', () => openWhatsApp(false));
+      els.waEmiBtn.addEventListener('click', () => openWhatsApp(true));
+      els.copyAllBtn.addEventListener('click', () => {
+        copyText(buildWhatsAppMessage(state.emiEnabled), 'पूरा विवरण कॉपी हो गया!');
+      });
+
+      // Init
+      setTodayDate();
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
